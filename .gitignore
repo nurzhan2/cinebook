@@ -6,5 +6,12 @@ dist/
 wheels/
 *.egg-info
 
+docs/journal
+
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.env
+
 # Virtual environments
 .venv
