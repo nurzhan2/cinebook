@@ -1,5 +1,6 @@
 import time
 import functools
+import random
 
 
 def make_counter():
@@ -45,3 +46,33 @@ print(slow(0.5))
 
 print(slow.__name__)
 slow.__wrapped__(0.5)
+
+
+def retry(times):
+
+    def deco(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            last = None
+            for i in range(1, times + 1):
+                try:
+                    return func(*args, **kwargs)
+                except Exception as e:
+                    last = e
+                    print(f"attempt {i} failed because of {e}")
+            raise last
+
+        return wrapper
+
+    return deco
+
+
+@retry(3)
+def hello() -> str:
+    num = random.choice([1, 2, 3])
+    if num == 3:
+        return "hello"
+    raise ValueError("bad luck")
+
+
+print(hello())
