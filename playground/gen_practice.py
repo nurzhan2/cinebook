@@ -35,12 +35,14 @@ if __name__ == "__main__":
     # make_log("app.log")
     # print(tracemalloc.get_traced_memory()[1]/1024**2)
     # tracemalloc.reset_peak()
-    print(list(islice(read_errors , 5)))
-    
-    print(sum(1 for _ in read_errors_list("app.log")))
-    print(tracemalloc.get_traced_memory()[1] / 1024**2)
-    tracemalloc.reset_peak()
+    print(list(islice(read_errors("app.log"), 3, 8, 2)))
 
-    print(sum(1 for _ in read_errors("app.log")))
-    print(tracemalloc.get_traced_memory()[1] / 1024**2)
-    tracemalloc.reset_peak()
+    # print(sum(1 for _ in read_errors_list("app.log")))
+    # print(tracemalloc.get_traced_memory()[1] / 1024**2)
+    # tracemalloc.reset_peak()
+
+    # print(sum(1 for _ in read_errors("app.log")))
+    # print(tracemalloc.get_traced_memory()[1] / 1024**2)
+    # tracemalloc.reset_peak()
+
+    tracemalloc.stop()
