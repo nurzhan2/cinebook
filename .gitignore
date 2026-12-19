@@ -12,6 +12,6 @@ docs/journal
 .mypy_cache/
 .pytest_cache/
 .env
-
+*.log
 # Virtual environments
 .venv
