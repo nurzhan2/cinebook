@@ -1,31 +1,33 @@
+from collections.abc import Iterator
+
 class Hall:
     def __init__(self, name: str, seats: list[str]):
         self.name = name
         self.seats = seats
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"Hall({self.name!r}, {len(self)} seats)"
 
-    def __len__(self):
+    def __len__(self) -> int:
         return len(self.seats)
 
-    def __getitem__(self, key):
+    def __getitem__(self, key) ->str :
         return self.seats[key]
 
-    def __contains__(self, item):
+    def __contains__(self, item) -> bool:
         return item in self.seats
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[str]:
         for i in self.seats:
             yield i
 
-    def __eq__(self, other):
+    def __eq__(self, other) -> bool:
 
         if not isinstance(other, Hall):
             return NotImplemented
         return self.name == other.name
 
-    def __hash__(self):
+    def __hash__(self) -> int:
         return hash(self.name)
 
 

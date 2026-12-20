@@ -1,5 +1,5 @@
 from dataclasses import dataclass , field
-
+from hall import Hall
 @dataclass
 class Movie:
     title: str
@@ -22,7 +22,11 @@ class Booking:
 
 
 
-
+def find_seat(b : Booking , row: str , num : int ) -> Seat | None:
+    for seat in b.seats:
+        if seat.row == row and seat.num == num :
+            return seat
+    return None
 
 
 
@@ -39,5 +43,15 @@ if __name__ == "__main__":
     b2 = Booking("Мадияр")
     b1.seats.append(Seat("A", 1))
     b1.seats.append(Seat("A", 2))
-    print(b1.seats, b2.seats)   # у b2 должен быть пустой список
-    print(b1.total(2500))       # 5000
+    print(b1.seats, b2.seats)   
+    print(b1.total(2500))       
+
+    s = find_seat(b1 , "A" , 1)
+    if s is not None :
+        print(s)
+    s = find_seat(b1, "A" , 3)
+    print(s)
+
+    print(b1.total(2500))         
+    s = find_seat(b1, "C", 7)
+    #print(s.row)                    
