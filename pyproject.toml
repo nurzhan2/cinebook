@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Nurzhan Kalmurat", email = "194895602+nurzhan2@users.noreply.github.com" }
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 dependencies = [
     "alembic>=1.20.1",
     "asyncpg>=0.32.0",
