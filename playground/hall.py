@@ -1,5 +1,6 @@
 from collections.abc import Iterator
 
+
 class Hall:
     def __init__(self, name: str, seats: list[str]):
         self.name = name
@@ -11,7 +12,7 @@ class Hall:
     def __len__(self) -> int:
         return len(self.seats)
 
-    def __getitem__(self, key) ->str :
+    def __getitem__(self, key) -> str:
         return self.seats[key]
 
     def __contains__(self, item) -> bool:
