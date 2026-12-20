@@ -1,11 +1,15 @@
 class Solution:
-    def isPrefixString(self, s: str, words: list[str]) -> bool:
-        word = ""
-        for i in words:
-            if len(s) > len(word):
-                word += i
-                continue
-            break
-        print(word)
+    def subArrayRanges(self, nums: list[int]) -> int:
+        l = len(nums)
+        count = 0
+        for i in range(l):
+            min = nums[i]
+            max = min
+            for j in range(i + 1, l):
+                if nums[j] > max:
+                    max = nums[j]
+                if nums[j] < min:
+                    min = nums[j]
+                count += max - min
 
-        return word == s
+        return count
