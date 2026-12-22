@@ -32,3 +32,7 @@ SELECT s.id, st.id,
 FROM sessions s
 JOIN seats st ON st.hall_id = s.hall_id
 WHERE random() < 0.4;
+
+
+INSERT INTO movies (title, duration_min, rating)  VALUES('Мстители: судный день' , 200 , 10.0);
+INSERT INTO sessions (movie_id, hall_id, starts_at, price) VALUES(6, 2 ,'2026-12-25 00:00+05' , 10000 );
