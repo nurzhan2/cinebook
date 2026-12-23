@@ -7,7 +7,7 @@ wheels/
 *.egg-info
 
 docs/journal
-
+playground/solution.py
 .ruff_cache/
 .mypy_cache/
 .pytest_cache/
