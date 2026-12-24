@@ -1,9 +1,8 @@
 import random
 import tracemalloc
-
-from itertools import islice
-from datetime import datetime
 from collections.abc import Iterator
+from datetime import datetime
+from itertools import islice
 
 LEVELS = ["ERROR", "WARNING", "INFO"]
 

@@ -1,5 +1,6 @@
 from typing import Protocol
-from models import Booking, Seat
+
+from cinebook.models import Booking, Seat
 
 
 class PaymentProvider(Protocol):

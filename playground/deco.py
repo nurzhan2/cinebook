@@ -1,6 +1,6 @@
-import time
 import functools
 import random
+import time
 
 
 def make_counter():
