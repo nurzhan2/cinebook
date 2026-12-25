@@ -77,3 +77,8 @@ class Booking(Base):
         DateTime(timezone=True),
         server_default=func.now(),
     )
+
+    def __repr__(self):
+        print(
+            f"id = {self.id}, session id = {self.session_id} , seat id = {self.seat_id} , user email = {self.user_email} , status = {self.status} , created at = {self.created_at}"
+        )
